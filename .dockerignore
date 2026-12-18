@@ -1,0 +1,17 @@
+# Keep credentials, existing user data and development artifacts out of Docker builds.
+.git
+.gitignore
+**/.env
+**/.env.*
+**/node_modules
+**/*.log
+**/npm-debug.log*
+**/relationship_memory.json
+**/avatar_mode.json
+**/avatar_claims.json
+**/entitlements.json
+**/avatar_looks.json
+**/daily_log*.json
+**/memory.json
+**/reminders.json
+**/profiles.json
