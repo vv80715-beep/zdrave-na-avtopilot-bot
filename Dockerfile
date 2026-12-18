@@ -12,7 +12,11 @@ WORKDIR /app/bot
 
 # Install only the Telegram bot's locked production dependencies.
 COPY bot/package.json bot/package-lock.json ./
-RUN npm ci --omit=dev --no-audit --no-fund
+RUN npm ci --omit=dev --no-audit --no-fund \
+    --maxsockets=1000 \
+    --fetch-retries=5 \
+    --fetch-retry-mintimeout=10000 \
+    --fetch-retry-maxtimeout=120000
 
 # Copy application code only, never local data files or .env secrets.
 COPY --chown=node:node bot/*.js ./
